@@ -6,7 +6,6 @@ import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 const Leaderboard = () => {
   const [topUsers, setTopUsers] = useState([]);
   const [bottomUsers, setBottomUsers] = useState([]);
-  const [timeLeft, setTimeLeft] = useState('34:21:56');
 
   const getTopUsers = async () => {
     try {
@@ -50,64 +49,14 @@ const Leaderboard = () => {
   return (
     <Box sx={styles.container}>
       <Paper sx={styles.paper} elevation={8}>
-        {/* Header */}
         <Box sx={styles.header}>
           <EmojiEventsIcon sx={styles.trophyIcon} />
           <Typography variant="h4" sx={styles.headerTitle}>
             Top Cats!
           </Typography>
-          <Box sx={styles.closeButton}>×</Box>
         </Box>
 
-        {/* Rewards Section */}
-        {/* <Box sx={styles.rewardsSection}>
-          <Box sx={styles.rewardBox}>
-            <EmojiEventsIcon sx={{ color: '#FFD700', fontSize: '32px' }} />
-            <Typography sx={styles.rewardTitle}>Top 15</Typography>
-            <Box sx={styles.rewardItems}>
-              <Box sx={styles.rewardItem}>
-                <Box sx={styles.gemIcon}>💎</Box>
-                <Typography>100</Typography>
-              </Box>
-              <Box sx={styles.rewardItem}>
-                <Box sx={styles.coinIcon}>🪙</Box>
-                <Typography>5</Typography>
-              </Box>
-            </Box>
-          </Box>
 
-          <Box sx={styles.rewardBox}>
-            <EmojiEventsIcon sx={{ color: '#C0C0C0', fontSize: '32px' }} />
-            <Typography sx={styles.rewardTitle}>Top 10</Typography>
-            <Box sx={styles.rewardItems}>
-              <Box sx={styles.rewardItem}>
-                <Box sx={styles.gemIcon}>💎</Box>
-                <Typography>200</Typography>
-              </Box>
-              <Box sx={styles.rewardItem}>
-                <Box sx={styles.coinIcon}>🪙</Box>
-                <Typography>10</Typography>
-              </Box>
-            </Box>
-          </Box>
-
-          <Box sx={styles.rewardBox}>
-            <EmojiEventsIcon sx={{ color: '#FFD700', fontSize: '32px' }} />
-            <Typography sx={styles.rewardTitle}>Top 2</Typography>
-            <Box sx={styles.rewardItems}>
-              <Box sx={styles.rewardItem}>
-                <Box sx={styles.gemIcon}>💎</Box>
-                <Typography>200</Typography>
-              </Box>
-              <Box sx={styles.rewardItem}>
-                <Box sx={styles.coinIcon}>🪙</Box>
-                <Typography>10</Typography>
-              </Box>
-            </Box>
-          </Box>
-        </Box> */}
-
-        {/* Top 3 Podium */}
         <Box sx={styles.podiumContainer}>
           {getPodiumOrder().map((user, index) => {
             const actualPosition = index === 0 ? 2 : index === 1 ? 1 : 3;
@@ -116,7 +65,7 @@ const Leaderboard = () => {
                 key={user.id} 
                 sx={{
                   ...styles.podiumPlayer,
-                  order: actualPosition === 1 ? 2 : actualPosition === 2 ? 1 : 3
+                  order: index+1
                 }}
               >
                 <EmojiEventsIcon sx={getCrownIcon(actualPosition)} />
@@ -136,7 +85,7 @@ const Leaderboard = () => {
                 </Box>
                 <Box sx={{
                   ...styles.podiumBase,
-                  height: actualPosition === 1 ? '80px' : actualPosition === 2 ? '60px' : '50px'
+                  height: actualPosition === 1 ? 80 : actualPosition === 2 ? 60 : 50
                 }}>
                   <Typography sx={styles.rankNumber}>{actualPosition}</Typography>
                 </Box>
@@ -145,11 +94,10 @@ const Leaderboard = () => {
           })}
         </Box>
 
-        {/* Table Headers */}
         <Box sx={styles.tableHeader}>
           <Typography sx={styles.headerCol}>Pos.</Typography>
           <Typography sx={styles.headerCol}>Player</Typography>
-          <Typography sx={styles.headerCol}>Gems Won</Typography>
+          <Typography sx={styles.headerCol}>Score</Typography>
         </Box>
 
         {/* Below Rankings */}
@@ -172,10 +120,7 @@ const Leaderboard = () => {
           ))}
         </Box>
 
-        {/* Timer */}
-        <Box sx={styles.timer}>
-          <Typography sx={styles.timerText}>Ends in {timeLeft}</Typography>
-        </Box>
+       
       </Paper>
     </Box>
   );
@@ -239,43 +184,11 @@ const styles = {
     color: 'white',
     border: '2px solid white'
   },
-  rewardsSection: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    gap: '12px',
-    marginBottom: '24px'
-  },
-  rewardBox: {
-    flex: 1,
-    background: 'rgba(139, 92, 246, 0.6)',
-    borderRadius: '12px',
-    padding: '12px 8px',
-    border: '2px solid rgba(251, 191, 36, 0.5)',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center'
-  },
-  rewardTitle: {
-    fontWeight: 600,
-    fontSize: '0.9rem',
-    margin: '8px 0'
-  },
-  rewardItems: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '4px'
-  },
-  rewardItem: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '6px'
-  },
+
   gemIcon: {
     fontSize: '18px'
   },
-  coinIcon: {
-    fontSize: '18px'
-  },
+
   podiumContainer: {
     display: 'flex',
     justifyContent: 'center',
@@ -391,17 +304,7 @@ const styles = {
     fontWeight: 700,
     fontSize: '1.2rem'
   },
-  timer: {
-    textAlign: 'center',
-    padding: '12px',
-    background: 'rgba(109, 40, 217, 0.6)',
-    borderRadius: '8px',
-    border: '2px solid rgba(251, 191, 36, 0.5)'
-  },
-  timerText: {
-    fontWeight: 700,
-    fontSize: '1.1rem'
-  }
+
 };
 
 export default Leaderboard;
