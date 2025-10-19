@@ -9,5 +9,6 @@ usersRouter.post("/", userController.createUser);
 usersRouter.put("/:id/score", userController.updateUserScore);
 usersRouter.get("/:n/top", userController.getTopUsers);
 usersRouter.get("/:id/rankUsers", userController.getUsersTopAndBelowUser);
+usersRouter.get("/:n/lowest", userController.getBelowUsers);
 
 module.exports = usersRouter;

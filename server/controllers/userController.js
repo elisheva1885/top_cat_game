@@ -44,9 +44,19 @@ const getTopUsers = async (req, res) => {
         res.status(500).json({ msg: "Server error", err });
     }
  }
+const getBelowUsers = async (req, res) => { 
+    try {
+        const n = parseInt(req.params.n) || 10; 
+        const users = await userService.getBelowUsers(n);
+        res.status(200).json(users);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ msg: "Server error", err });
+    }
+ }
 
 
- async function getUsersTopAndBelowUser(req, res) {
+ const getUsersTopAndBelowUser = async(req, res)=> {
     const { id } = req.params;
     const data = await userService.getUsersTopAndBelowUser(id);
     if (!data) return res.status(404).json({ msg: "User not found" });
@@ -57,5 +67,6 @@ const getTopUsers = async (req, res) => {
     createUser,
     updateUserScore,
     getTopUsers,
+    getBelowUsers,
     getUsersTopAndBelowUser
 };
