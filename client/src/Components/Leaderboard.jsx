@@ -9,7 +9,7 @@ const Leaderboard = () => {
 
   const getTopUsers = async () => {
     try {
-      const res = await axios.get('http://localhost:8000/users/10/top');
+      const res = await axios.get('https://top-cat-game-lbfe.onrender.com/users/10/top');
       console.log(res.data);
       setTopUsers(res.data);
     } catch {
@@ -19,7 +19,7 @@ const Leaderboard = () => {
 
   const getBelowUsers = async () => {
     try {
-      const res = await axios.get('http://localhost:8000/users/3/lowest');
+      const res = await axios.get('https://top-cat-game-lbfe.onrender.com/users/3/lowest');
       console.log(res.data);
       setBottomUsers(res.data);
     } catch {
