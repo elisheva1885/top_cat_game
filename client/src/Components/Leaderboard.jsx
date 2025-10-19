@@ -10,7 +10,7 @@ const Leaderboard = () => {
   const getTopUsers = async () => {
     try {
       const res = await axios.get('https://top-cat-game-lbfe.onrender.com/users/10/top');
-      console.log(res.data);
+      console.log("Top",res.data);
       setTopUsers(res.data);
     } catch {
       console.log("error in getting top users");
@@ -20,7 +20,7 @@ const Leaderboard = () => {
   const getBelowUsers = async () => {
     try {
       const res = await axios.get('https://top-cat-game-lbfe.onrender.com/users/3/lowest');
-      console.log(res.data);
+      console.log("Below",res.data);
       setBottomUsers(res.data);
     } catch {
       console.log("error in getting below users");
